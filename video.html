@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video · Tarunpreet Kaur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #faf8f3;
+      --ink: #1a1614;
+      --ochre: #c79656;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 3rem 3rem;
+      }
+    }
+
+    /* Back Navigation */
+    .back-nav {
+      margin-bottom: 2rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      color: var(--ochre);
+      text-decoration: none;
+      transition: gap 0.2s ease;
+    }
+
+    .back-link:hover {
+      gap: 0.75rem;
+    }
+
+    .back-arrow {
+      font-size: 1.25rem;
+    }
+
+    /* Video Player Section */
+    .video-section {
+      margin-bottom: 3rem;
+    }
+
+    .player-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      background: #000;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .player-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+    }
+
+    .player-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Custom Controls */
+    .custom-controls {
+      background: white;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(26, 22, 20, 0.1);
+    }
+
+    .control-group {
+      margin-bottom: 1rem;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(26, 22, 20, 0.7);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .speed-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .speed-btn {
+      padding: 0.5rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--cream);
+      border: 1px solid rgba(26, 22, 20, 0.15);
+      border-radius: 2px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speed-btn:hover {
+      background: rgba(199, 150, 86, 0.1);
+      border-color: var(--ochre);
+    }
+
+    .speed-btn.active {
+      background: var(--ochre);
+      border-color: var(--ochre);
+      color: white;
+    }
+
+    .fullscreen-btn {
+      padding: 0.5rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--cream);
+      border: 1px solid rgba(26, 22, 20, 0.15);
+      border-radius: 2px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 1rem;
+    }
+
+    .fullscreen-btn:hover {
+      background: rgba(199, 150, 86, 0.1);
+      border-color: var(--ochre);
+    }
+
+    /* Video Info */
+    .video-info {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .video-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.9375rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(26, 22, 20, 0.1);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .meta-label {
+      font-size: 0.8125rem;
+      color: rgba(26, 22, 20, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-value {
+      font-weight: 500;
+      color: var(--ochre);
+    }
+
+    .video-details {
+      line-height: 1.7;
+      color: rgba(26, 22, 20, 0.8);
+    }
+
+    .detail-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .detail-label {
+      font-weight: 500;
+      color: var(--ink);
+      margin-right: 0.5rem;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: rgba(26, 22, 20, 0.5);
+      font-family: var(--serif);
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="back-nav">
+      <a href="index.html" class="back-link">
+        <span class="back-arrow">←</span>
+        <span>Back to archive</span>
+      </a>
+    </nav>
+
+    <div id="video-content"></div>
+  </div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Speed presets for practice
+    const SPEED_PRESETS = [
+      { label: '0.25×', value: 0.25 },
+      { label: '0.5×', value: 0.5 },
+      { label: '0.75×', value: 0.75 },
+      { label: 'Normal', value: 1 },
+      { label: '1.25×', value: 1.25 },
+      { label: '1.5×', value: 1.5 },
+    ];
+
+    function VideoPlayer() {
+      const [data, setData] = useState(null);
+      const [video, setVideo] = useState(null);
+      const [currentSpeed, setCurrentSpeed] = useState(1);
+      const playerRef = useRef(null);
+
+      useEffect(() => {
+        // Get video ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const videoId = params.get('id');
+
+        if (!videoId) {
+          window.location.href = 'index.html';
+          return;
+        }
+
+        // Load data
+        fetch('data/videos.json')
+          .then(res => res.json())
+          .then(data => {
+            setData(data);
+            // Find video in main videos or shorts
+            const foundVideo = data.videos.find(v => v.id === videoId) || 
+                              data.shorts.find(s => s.id === videoId);
+            
+            if (foundVideo) {
+              setVideo(foundVideo);
+              document.title = `${foundVideo.title} · Tarunpreet Kaur`;
+            } else {
+              window.location.href = 'index.html';
+            }
+          });
+      }, []);
+
+      useEffect(() => {
+        // Load YouTube IFrame API
+        if (!window.YT) {
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          const firstScriptTag = document.getElementsByTagName('script')[0];
+          firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        }
+
+        // Initialize player when API is ready
+        window.onYouTubeIframeAPIReady = () => {
+          if (video && !playerRef.current) {
+            playerRef.current = new YT.Player('youtube-player', {
+              videoId: video.id,
+              playerVars: {
+                autoplay: 0,
+                modestbranding: 1,
+                rel: 0,
+                fs: 1,
+              },
+            });
+          }
+        };
+
+        // If API already loaded
+        if (window.YT && window.YT.Player && video && !playerRef.current) {
+          playerRef.current = new YT.Player('youtube-player', {
+            videoId: video.id,
+            playerVars: {
+              autoplay: 0,
+              modestbranding: 1,
+              rel: 0,
+            },
+          });
+        }
+      }, [video]);
+
+      const handleSpeedChange = (speed) => {
+        setCurrentSpeed(speed);
+        if (playerRef.current && playerRef.current.setPlaybackRate) {
+          playerRef.current.setPlaybackRate(speed);
+        }
+      };
+
+      const handleFullscreen = () => {
+        const iframe = document.querySelector('#youtube-player');
+        if (iframe.requestFullscreen) {
+          iframe.requestFullscreen();
+        } else if (iframe.webkitRequestFullscreen) {
+          iframe.webkitRequestFullscreen();
+        } else if (iframe.msRequestFullscreen) {
+          iframe.msRequestFullscreen();
+        }
+      };
+
+      if (!video) {
+        return <div className="loading">Loading...</div>;
+      }
+
+      const isShort = !video.performanceYear;
+
+      return (
+        <div className="video-section">
+          <div className="player-wrapper">
+            <div className="player-container">
+              <div id="youtube-player"></div>
+            </div>
+            
+            <div className="custom-controls">
+              <div className="control-group">
+                <label className="control-label">Playback Speed</label>
+                <div className="speed-buttons">
+                  {SPEED_PRESETS.map(preset => (
+                    <button
+                      key={preset.value}
+                      className={`speed-btn ${currentSpeed === preset.value ? 'active' : ''}`}
+                      onClick={() => handleSpeedChange(preset.value)}
+                    >
+                      {preset.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <button 
+                className="fullscreen-btn"
+                onClick={handleFullscreen}
+              >
+                ⛶ Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <div className="video-info">
+            <h1 className="video-title">{video.title}</h1>
+            
+            <div className="video-meta">
+              {!isShort && video.performanceYear && (
+                <div className="meta-item">
+                  <span className="meta-label">Year</span>
+                  <span className="meta-value">{video.performanceYear}</span>
+                </div>
+              )}
+              <div className="meta-item">
+                <span className="meta-label">Style</span>
+                <span className="meta-value">{video.style}</span>
+              </div>
+              {video.duration && (
+                <div className="meta-item">
+                  <span className="meta-label">Duration</span>
+                  <span className="meta-value">{video.duration}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="video-details">
+              {video.song && (
+                <div className="detail-row">
+                  <span className="detail-label">Song:</span>
+                  <span>{video.song}</span>
+                </div>
+              )}
+              {video.occasion && (
+                <div className="detail-row">
+                  <span className="detail-label">Occasion:</span>
+                  <span>{video.occasion}</span>
+                </div>
+              )}
+              {video.venue && (
+                <div className="detail-row">
+                  <span className="detail-label">Venue:</span>
+                  <span>{video.venue}</span>
+                </div>
+              )}
+              {video.performers && (
+                <div className="detail-row">
+                  <span className="detail-label">Performers:</span>
+                  <span>{video.performers.join(', ')}</span>
+                </div>
+              )}
+              {video.note && (
+                <div className="detail-row" style={{marginTop: '1rem', fontStyle: 'italic', color: 'rgba(26, 22, 20, 0.65)'}}>
+                  {video.note}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('video-content'));
+    root.render(<VideoPlayer />);
+  </script>
+</body>
+</html>
